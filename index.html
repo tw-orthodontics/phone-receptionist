@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TW phone receptionist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap">
+<style>
+/* VOICE work: an executive summary for the owners, one idea per line
+   IDEA the TW Ops hub: tinted ground, rounded white cards, color only for exceptions
+   PICTURE the cost chart, all-in monthly cost to scale, estimates striped
+   COLOUR TW blue-grey ground, white cards, brand blue #2d5f77, orange for problems, green for pros
+   TYPE Montserrat titles + Figtree text
+   LAYOUT answer, chart, options with pros and cons, how ours works, HIPAA, steps, fixes, sources */
+:root{color-scheme:light dark;--bg:light-dark(#eef4f7,#0e171c);--paper:light-dark(#fff,#16232a);--ink:light-dark(#1f2a30,#e4edf1);--muted:light-dark(#51606a,#9db0ba);--line:light-dark(#dbe6ec,#26363f);--brand:light-dark(#2d5f77,#7fb7ce);--soft:light-dark(#e1eff5,#1b3340);--orange:light-dark(#b4380a,#ff9a72);--green:light-dark(#2f6b3a,#8fd19e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Figtree",-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Montserrat",-apple-system,"Segoe UI",sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,42px)}
+h2{font-size:22px;margin-bottom:12px}
+h3{font-size:18px}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px)}
+.answer{font-size:20px;font-weight:600;margin:12px 0 4px;max-width:50ch}
+.note{font-size:13px;color:var(--muted)}
+.mt{margin-top:8px}
+section{margin-top:32px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 9em;gap:4px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.lab{font-weight:600;font-size:15px}
+.lab small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.track{position:relative;height:24px}
+.bar{position:absolute;top:3px;height:18px;left:var(--l);width:var(--w);background:var(--brand);border-radius:6px}
+.bar.range{background:repeating-linear-gradient(90deg,var(--brand) 0 6px,color-mix(in srgb,var(--brand) 45%,transparent) 6px 12px)}
+.bar.now{background:var(--orange)}
+.val{font-weight:700;font-size:15px;white-space:nowrap}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.opt{display:flex;flex-direction:column;gap:6px}
+.opt .cost{font:700 26px/1.1 "Montserrat",sans-serif;margin-top:4px}
+.opt .per{font-size:14px;color:var(--muted);margin-bottom:6px}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--brand)}
+.pick{border:2px solid var(--brand)}
+.pick .tag{background:var(--brand);color:light-dark(#fff,#0e171c)}
+.pc{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.pc li{position:relative;padding-left:24px}
+.pc li::before{position:absolute;left:0;top:0;font-weight:700}
+.pc .pro::before{content:"✓";color:var(--green)}
+.pc .con::before{content:"✗";color:var(--orange)}
+.pc .rent::before{content:"→";color:var(--brand)}
+.all{margin-top:12px;font-size:15px}
+.lead2{font-size:16px;margin:-4px 0 14px;max-width:62ch}
+.three{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:14px}
+.three h3{margin-bottom:4px}
+.sub{margin-bottom:8px}
+.later{margin-top:12px}
+.later h3{margin-bottom:6px}
+.ask{margin-top:12px;background:var(--soft);border-radius:14px;padding:12px 16px;font-size:15px}
+.signs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.signs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.signs b{font-weight:600}
+.signs small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.signs span{font-weight:600;font-size:14px;white-space:nowrap;color:var(--brand)}
+.signs span.cost{color:var(--orange)}
+.fixes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fixes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.fixes b{font-weight:600}
+.fixes span{color:var(--orange);font-weight:600;font-size:14px;white-space:nowrap}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.stop{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;position:relative}
+.stop:not(:last-child)::after{content:"";position:absolute;right:-16px;top:50%;width:9px;height:9px;border-top:3px solid var(--brand);border-right:3px solid var(--brand);transform:translateY(-50%) rotate(45deg)}
+.stop b{display:block;font-size:15px}
+.stop span{font-size:14px;color:var(--muted)}
+.stop.us{border:2px solid var(--brand)}
+ol.steps{margin:0;padding-left:22px;display:grid;gap:6px}
+details{margin-top:32px}
+summary{cursor:pointer;font-weight:600;color:var(--brand);min-height:44px;display:flex;align-items:center}
+details ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--muted)}
+details li{margin-bottom:4px}
+a{color:var(--brand)}
+@media(max-width:760px){.route{grid-template-columns:1fr;gap:20px}.stop:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%) rotate(135deg)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.row .lab{grid-column:1/-1}.fixes li,.signs li{grid-template-columns:1fr}.answer{font-size:18px}}
+.defs{display:grid;gap:6px;font-size:15px;margin-top:16px;max-width:760px}
+.price{padding:10px 0;border-top:1px solid var(--line)}
+.price:first-of-type{border-top:0;padding-top:2px}
+.price b{font:700 24px/1.1 "Montserrat",sans-serif}
+.price small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.price small strong{color:var(--ink);font-weight:600}
+.ask ul{margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Our phone receptionist</h1>
+<p class="answer">Fix Dentina's settings now (free). Then replace Dentina. Before choosing how, the doctors answer one question: do we want it truly HIPAA compliant?</p>
+<p class="note">TW's Dentina account read at all four offices on Dec 10, 2026. Counts only, no patient details. Prices checked the same day; sources at the bottom.</p>
+<div class="card defs">
+<p><b>Plan B</b> is what TW Ops runs on today: Supabase and Render, about $55 a month. Encrypted and protected, but with no HIPAA agreements, so <b>not truly HIPAA compliant</b>.</p>
+<p><b>Plan A</b> signs HIPAA agreements with Supabase and Render for the whole TW platform, so it's <b>truly HIPAA compliant</b>: about $1,450 to $1,600 a month.</p>
+</div>
+
+<section>
+<h2>What it costs a month</h2>
+<div class="card">
+<div class="row"><div class="lab">Dentina today</div><div class="track"><div class="bar now" style="--l:0%;--w:66.4%"></div></div><div class="val">$1,328</div></div>
+<div class="row"><div class="lab">Option 1 · Plan A<small>truly HIPAA compliant</small></div><div class="track"><div class="bar" style="--l:0%;--w:77%"></div><div class="bar range" style="--l:77%;--w:18.75%"></div></div><div class="val">$1,540–$1,915</div></div>
+<div class="row"><div class="lab">Option 1 · Plan B<small>secure, not truly HIPAA compliant</small></div><div class="track"><div class="bar" style="--l:0%;--w:4.5%"></div><div class="bar range" style="--l:4.5%;--w:11.25%"></div></div><div class="val">$90–$315</div></div>
+<div class="row"><div class="lab">Option 2 · Amazon<small>truly HIPAA compliant</small></div><div class="track"><div class="bar" style="--l:0%;--w:3%"></div><div class="bar range" style="--l:3%;--w:7.5%"></div></div><div class="val">$60–$210</div></div>
+</div>
+<p class="note mt">Ranges come from call length: about 900 to 2,100 minutes a month.</p>
+</section>
+
+<section>
+<h2>Two ways to replace Dentina</h2>
+<p class="lead2">Why replace it: Dentina records an outcome for only about 1 in 6 callers. It also books in Cloud 9 through a Chrome extension running on our office computers, so it may not reach Cloud 9 when they're off (like weekends), and Cloud 9 could break it any time.</p>
+<div class="opts">
+<div class="card opt">
+<span class="tag">Option 1</span>
+<h3>Build our own, in TW Ops</h3>
+<div>
+<div class="price"><b>$1,540–$1,915</b> a month<small><strong>Truly HIPAA compliant</strong> (Plan A). $2,500 to $7,000 a year more than Dentina.</small></div>
+<div class="price"><b>$90–$315</b> a month<small><strong>Secure, not truly HIPAA compliant</strong> (Plan B). Saves $12,200 to $14,900 a year.</small></div>
+</div>
+<ul class="pc">
+<li class="pro">Every call's transcript and outcome kept in TW Ops, and a note on the patient's chart in Cloud 9.</li>
+<li class="pro">Everything in TW Ops: settings, call-backs and counts. No new app for the team.</li>
+<li class="pro">Cory builds it; a team member runs it day to day.</li>
+<li class="con">Truly HIPAA compliant only with Plan A, which costs more than Dentina.</li>
+</ul>
+</div>
+<div class="card opt">
+<span class="tag">Option 2</span>
+<h3>Rent Amazon's all-in-one</h3>
+<div>
+<div class="price"><b>$60–$210</b> a month<small><strong>Truly HIPAA compliant.</strong> Saves $13,400 to $15,200 a year.</small></div>
+</div>
+<ul class="pc">
+<li class="pro">The cheapest truly HIPAA compliant choice: one free agreement, Amazon's. No Plan A needed.</li>
+<li class="pro">Cory builds the Cloud 9 connection; TW Ops still gets the counts per office.</li>
+<li class="con">Calls, transcripts and the call-back list are kept in Amazon, not in TW Ops.</li>
+<li class="con">The team works call-backs on Amazon's screen: one more app to learn.</li>
+</ul>
+</div>
+</div>
+<p class="all">Both connect to Cloud 9 directly and record every call's outcome. Both answer overflow and after-hours calls, book and move visits, add new patients and read balances once the Cloud 9 API is signed; before that, they can only take messages.</p>
+<div class="ask"><b>For the doctors to decide: do we want it truly HIPAA compliant?</b>
+<ul class="pc">
+<li class="rent"><b>Yes, for the whole TW platform:</b> Option 1 with Plan A, $1,540–$1,915 a month.</li>
+<li class="rent"><b>Yes, for the receptionist only:</b> Option 2, Amazon, $60–$210 a month.</li>
+<li class="rent"><b>Secure is enough for now:</b> Option 1 on Plan B, $90–$315 a month, with patient details hidden in code.</li></ul></div>
+<p class="note mt">Ruled out: Viva AI (cost), and ElevenLabs or Twilio directly: their HIPAA plans are sold by quote, and I estimate $1,000+ a month each. Telnyx doesn't publish its HIPAA terms.</p>
+</section>
+
+<section>
+<h2>HIPAA agreements each choice needs</h2>
+<p class="lead2">TW must sign a HIPAA agreement with every company that hears, keeps or shows patient details. Cloud 9 is already covered in every choice.</p>
+<div class="three">
+<div class="card"><h3>Option 1 · Plan A</h3><p class="note sub">Truly HIPAA compliant</p><ul class="pc">
+<li class="rent">Retell: <b>free</b>, signed online</li>
+<li class="rent">Anthropic (Claude): <b>free</b>, signed by TW's owner, then turned on by Anthropic</li>
+<li class="rent">Supabase: <b>paid</b>, $599 + add-on (about $350) a month</li>
+<li class="rent">Render: <b>paid</b>, $499 a month + 20% on usage</li></ul></div>
+<div class="card"><h3>Option 1 · Plan B</h3><p class="note sub">Secure, not truly HIPAA compliant</p><ul class="pc">
+<li class="rent">Retell: <b>free</b>, signed online</li>
+<li class="rent">Anthropic (Claude): <b>free</b></li>
+<li class="con">Supabase and Render: none. Patient details are hidden in code instead (below).</li></ul></div>
+<div class="card"><h3>Option 2 · Amazon</h3><p class="note sub">Truly HIPAA compliant</p><ul class="pc">
+<li class="rent">Amazon: <b>free</b>, signed in its console</li></ul></div>
+</div>
+<div class="card later"><h3>Why Supabase and Render cost so much</h3><ul class="pc">
+<li class="rent">They sign HIPAA agreements only on their business plans: Supabase Team at $599 instead of Pro at $25, and Render Scale at $499 instead of Starter at $7, plus 20% on usage.</li>
+<li class="rent">Those plans bundle features TW doesn't need, like company sign-in and support promises.</li>
+<li class="rent">Signing makes them legally responsible for patient data, and they charge for that risk. Amazon and Google sign for free.</li>
+<li class="rent">Render needs one even though it stores nothing: it reads patient names from Supabase and shows them on screen.</li></ul></div>
+<div class="card later"><h3>Plan B: how patient details are hidden in code</h3>
+<p class="note sub">The same way TW Ops will hide names from Claude, if the doctors agree.</p>
+<ul class="pc">
+<li class="pro">Transcripts go to Supabase with names, phone numbers, birthdays and balances swapped for codes. TW Ops and Claude see only the coded version.</li>
+<li class="pro">Recordings stay at Retell and never copy to Supabase: a voice can't be blanked out.</li>
+<li class="pro">The real details stay in Cloud 9: the booking and the note on the chart. Staff open the patient there to call back.</li>
+<li class="con">Still not truly HIPAA compliant: during a call, Render handles the caller's name for a few seconds to book in Cloud 9, and code can miss a detail a caller says.</li></ul></div>
+</section>
+
+<section>
+<h2>How Option 1 would work</h2>
+<div class="route">
+<div class="stop"><b>Caller</b><span>overflow and after hours</span></div>
+<div class="stop"><b>Retell</b><span>rented: the phone line and the voice</span></div>
+<div class="stop us"><b>TW Ops</b><span>our code and rules, with Claude; every call saved</span></div>
+<div class="stop"><b>Cloud 9 API</b><span>books, reads balances, notes the chart</span></div>
+</div>
+<div class="three">
+<div class="card"><h3>Ours, in TW Ops</h3><ul class="pc">
+<li class="pro">What it says, offices and hours: a team member changes them, no code</li>
+<li class="pro">The rules: real doctor days from the Calendar, who can book what</li>
+<li class="pro">Every call's transcript and outcome, counted per office</li>
+<li class="pro">The call-back list, as a TW Ops task each morning</li></ul></div>
+<div class="card"><h3>What we rent</h3><ul class="pc">
+<li class="rent">Retell: the phone line and the voice. ElevenLabs' voices are available (ask Retell to confirm they're under its HIPAA agreement).</li>
+<li class="rent">Claude, from Anthropic: understands the caller.</li></ul>
+<p class="note mt">Why not Google: its voice services are on its HIPAA list, but it doesn't sell phone lines, so we'd still need a phone company. Retell gives us both.</p></div>
+<div class="card"><h3>Why Claude</h3><p class="note sub">The voice only hears and speaks. Claude understands what the caller wants and decides what to do.</p><ul class="pc">
+<li class="pro">Our script and rules run on it, so changing voice companies means no rebuild.</li>
+<li class="pro">It follows strict rules: no balance before the caller is verified, only real doctor days, never a double booking.</li>
+<li class="pro">About $5 to $75 a month.</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>Steps</h2>
+<div class="card">
+<ol class="steps">
+<li>Now: fix Dentina's settings (below, free).</li>
+<li>The doctors answer the HIPAA question above.</li>
+<li>Once the Cloud 9 API is signed, Cory builds it and tests it in Cloud 9's sandbox, with made-up patients only.</li>
+<li>Sign the chosen option's HIPAA agreements before any real call.</li>
+<li>Run it side by side with Dentina, splitting the same calls, to compare how many new patients each books.</li>
+<li>Switch office by office; cancel Dentina last.</li>
+</ol>
+</div>
+</section>
+
+<section>
+<h2>Fix Dentina now (free)</h2>
+<ul class="fixes">
+<li><b>Clear the follow-up list every day, as a TW Ops checklist per office</b><span>2,440 never opened at Montgomery</span></li>
+<li><b>Turn on the text that goes to callers who didn't book</b><span>Off at all 4 offices</span></li>
+<li><b>Set each office's booking times to its real doctor days</b><span>Same template at all 4</span></li>
+<li><b>Teach Dentina what to say about balances, and add holiday closures</b><span>It can't look up balances</span></li>
+<li><b>Ask Dentina why TW pays $1,328 a month when its posted price for 4 offices is $1,196 a month</b><span>Up to $1,584 a year</span></li>
+</ul>
+</section>
+
+<details>
+<summary>Sources, dates and how I estimated</summary>
+<ul>
+<li>Dentina $1,328 a month, an outcome recorded for 16.9% of caller-days, the Chrome extension path, SetPatientComment for the chart note: Dr. Turner's email and Cloud 9 API briefing, Dec 1–2, 2026.</li>
+<li>Dentina's posted price, $299 per office a month when billed yearly: <a target="_blank" rel="noopener" href="https://dentina.ai/#pricing">dentina.ai</a>, seen Dec 10, 2026.</li>
+<li>Retell: voice infrastructure $0.055 a minute, voices $0.015 a minute (ElevenLabs' $0.040+), US phone line $0.015 a minute, numbers $2 a month: <a target="_blank" rel="noopener" href="https://www.retellai.com/pricing">retellai.com/pricing</a>, read Dec 10, 2026. HIPAA agreement "no additional fee", self-signed: <a target="_blank" rel="noopener" href="https://docs.retellai.com/general/compliance">its compliance page</a>. With our own AI, "Retell sends you the live transcript and asks for responses": <a target="_blank" rel="noopener" href="https://docs.retellai.com/integrate-llm/overview">its custom LLM page</a>. My estimate: $0.085 to $0.110 a minute, plus 4 numbers.</li>
+<li>Anthropic's HIPAA agreement for the Claude API: the owner signs, then Anthropic's sales team turns it on; covered models keep data 30 days: <a target="_blank" rel="noopener" href="https://privacy.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers">privacy.claude.com</a>, read Dec 10, 2026.</li>
+<li>Claude Haiku 5.5 $0.10 / $0.50 and Sonnet 5.5 $2 / $10 per million tokens, about $5–$75 a month at these call numbers: <a target="_blank" rel="noopener" href="https://platform.claude.com/docs">platform.claude.com</a>, seen Dec 10, 2026.</li>
+<li>Google's HIPAA list names Speech-to-Text and Text-to-Speech, and no phone line service: <a target="_blank" rel="noopener" href="https://docs.cloud.google.com/docs/security/compliance/hipaa">docs.cloud.google.com</a>, list updated Nov 11, 2026.</li>
+<li>Amazon Connect $0.038 a minute with its AI voice, $0.0022 a minute inbound, about $0.03 a day per number, Tasks $0.070 each: <a target="_blank" rel="noopener" href="https://aws.amazon.com/connect/pricing/">aws.amazon.com/connect/pricing</a> and <a target="_blank" rel="noopener" href="https://aws.amazon.com/products/connect/customer/pricing/appendix/">its pricing appendix</a>, read Dec 10, 2026. Amazon's HIPAA list names Amazon Connect Customer and Amazon Bedrock, and covers their "generally available features" unless excluded; Nova Sonic isn't named on its own: <a target="_blank" rel="noopener" href="https://aws.amazon.com/compliance/hipaa-eligible-services-reference/">aws.amazon.com</a>, updated Dec 9, 2026.</li>
+<li>Plan B (Supabase Pro and Render Starter, about $52–$59 a month) and Plan A (about $1,450–$1,600 a month): TW Ops foundation plans, Oct 28 and Nov 20, 2026. Supabase Pro $25 a month, Render Starter $7 a month: <a target="_blank" rel="noopener" href="https://supabase.com/pricing">supabase.com/pricing</a> and <a target="_blank" rel="noopener" href="https://render.com/pricing">render.com/pricing</a>, checked Nov 20, 2026.</li>
+<li>Supabase's HIPAA agreement needs the Team plan, $599 a month (<a target="_blank" rel="noopener" href="https://supabase.com/pricing">supabase.com/pricing</a>, Dec 10, 2026); the HIPAA add-on isn't priced there, and third-party guides report $350 a month.</li>
+<li>Render's HIPAA workspaces need its Scale plan ($499 a month plus compute) or Enterprise, plus 20% on usage: <a target="_blank" rel="noopener" href="https://render.com/pricing">render.com/pricing</a> and <a target="_blank" rel="noopener" href="https://render.com/docs/hipaa-compliance">render.com/docs/hipaa-compliance</a>, read Dec 10, 2026. Render's docs: "Never process or store PHI on Render outside of a HIPAA-enabled workspace."</li>
+<li>Who must sign: anyone who creates, receives, keeps or sends patient details for TW; only pure carriers (the mail, an internet provider) are exempt: <a target="_blank" rel="noopener" href="https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html">HHS cloud computing guidance</a>, Oct 2016.</li>
+<li>Ruled out: ElevenLabs signs HIPAA agreements only on Enterprise, priced by quote; the plan below it, Business, is $990 a month, or $825 billed yearly (<a target="_blank" rel="noopener" href="https://elevenlabs.io/pricing/agents">elevenlabs.io</a>, Dec 10, 2026). Retell says it requires its voice subprocessors to sign HIPAA agreements, but doesn't name ElevenLabs (<a target="_blank" rel="noopener" href="https://docs.retellai.com/general/compliance">its compliance page</a>). Twilio's needs Security Edition, sold by quote on 1- to 3-year contracts (<a target="_blank" rel="noopener" href="https://www.twilio.com/en-us/blog/products/launches/introducing-new-twilio-editions-packages-companies-scale">Twilio blog</a>, Nov 11, 2020). Telnyx's is agreed through a sales contract (<a target="_blank" rel="noopener" href="https://telnyx.com/pricing/voice-ai-agents">telnyx.com</a>, updated Oct 1, 2026).</li>
+<li>Minutes: 440 to 530 calls a month of 2 to 4 minutes. Dentina doesn't show minutes. Amazon's range includes a call-back task for 150 to 530 calls a month.</li>
+</ul>
+</details>
+
+</div>
+</body>
+</html>
